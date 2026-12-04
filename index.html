@@ -1,271 +1,1297 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Suraj Kumar · Full Stack Developer, Jalandhar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#f2f5ff;--bg2:#e6ebff;--card:#ffffff;--line:rgba(60,80,160,.18);--ink:#0c1233;--muted:#4c5a85;--c1:#0891b2;--c2:#6d3df0;--glow1:rgba(8,145,178,.18);--glow2:rgba(109,61,240,.18);--btnink:#ffffff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a18;--bg2:#0b1230;--card:#101838;--line:rgba(140,160,255,.16);--ink:#eaf0ff;--muted:#9aa7cc;--c1:#2de2e6;--c2:#8a5cff;--glow1:rgba(45,226,230,.16);--glow2:rgba(138,92,255,.22);--btnink:#060a18;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#060a18;--bg2:#0b1230;--card:#101838;--line:rgba(140,160,255,.16);--ink:#eaf0ff;--muted:#9aa7cc;--c1:#2de2e6;--c2:#8a5cff;--glow1:rgba(45,226,230,.16);--glow2:rgba(138,92,255,.22);--btnink:#060a18;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 85% 0%,var(--glow2),transparent 70%),radial-gradient(500px 400px at 0% 30%,var(--glow1),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.9;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.15;letter-spacing:-.02em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font:800 19px Sora,sans-serif;text-decoration:none}
-.logo i{font-style:normal;background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;align-items:center;gap:22px}
-nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.go{border:0;color:var(--btnink);background:linear-gradient(120deg,var(--c1),var(--c2))}
-nav .btn{padding:9px 16px;font-size:15px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:70px 0 80px}
-.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--muted);margin-bottom:22px}
-.badge b{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
-h1{font-size:clamp(36px,6vw,62px);font-weight:800}
-.rot{display:block;background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .3s,transform .3s}
-.rot.out{opacity:0;transform:translateY(10px)}
-.lead{color:var(--muted);font-size:19px;max-width:48ch;margin:22px 0 30px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.mini{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:15px}
-.mini span::before{content:"✓ ";color:var(--c1);font-weight:700}
-.win{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -30px var(--glow2),0 0 0 1px var(--line);overflow:hidden}
-.hero .win{transform:perspective(1000px) rotateY(-9deg) rotateX(4deg)}
-@media (prefers-reduced-motion:no-preference){.hero .win{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:perspective(1000px) rotateY(-9deg) rotateX(4deg) translateY(-12px)}}}
-.dots{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.dots em{margin-left:10px;font:500 12px Inter;color:var(--muted);font-style:normal}
-.scr{padding:16px;display:grid;gap:12px}
-.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.rack i{height:26px;border-radius:5px;background:var(--bg2);border:1px solid var(--line)}
-.rack i.a{background:linear-gradient(120deg,var(--c1),var(--c2));border:0}
-.bars{display:flex;align-items:flex-end;gap:8px;height:80px}
-.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--c2),var(--c1))}
-.lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
-.strip div{padding:22px;border-right:1px solid var(--line)}
-.strip div:last-child{border:0}
-.strip b{display:block;font:800 30px Sora,sans-serif}
-.strip span{color:var(--muted);font-size:14px}
-section{padding:84px 0 0}
-h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;margin-bottom:12px}
-.sub{color:var(--muted);max-width:58ch;margin:0 0 36px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg2);margin-bottom:14px}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.proj{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.proj .win .scr{min-height:150px}
-.proj .info{padding:22px}
-.proj h3{font-size:24px;margin-bottom:6px}
-.proj p{color:var(--muted);margin:0 0 14px;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--bg2);color:var(--muted)}
-.lnk{font-weight:600;text-decoration:none;color:var(--c1)}
-.lnk:hover{text-decoration:underline}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
-.plan{border:1px solid transparent;border-radius:20px;padding:32px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box}
-.plan .amt{font:800 58px Sora,sans-serif;line-height:1}
-.plan .amt small{font:500 17px Inter;color:var(--muted)}
-.plan ul{list-style:none;padding:0;margin:22px 0 26px}
-.plan li{padding:7px 0;display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--c1);font-weight:700}
-.why{display:grid;gap:14px;align-content:start}
-.why .card{display:flex;gap:14px;align-items:flex-start}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.steps .card{position:relative}
-.steps .card::before{counter-increment:s;content:counter(s);font:800 14px Sora;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--c1),var(--c2));color:var(--btnink);margin-bottom:14px}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
-.about p{margin:0 0 16px;max-width:60ch;color:var(--muted)}
-.about p:first-of-type{color:var(--ink);font-size:19px}
-.stack{display:flex;flex-wrap:wrap;gap:8px}
-.stack span{border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-size:15px;background:var(--card);font-weight:500}
-.tl{border-left:2px solid var(--line);padding-left:20px;display:grid;gap:22px;align-content:start}
-.tl div{position:relative}
-.tl div::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--c1)}
-.tl b{display:block;font-family:Sora;font-size:16px}
-.tl span{color:var(--muted);font-size:14px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--c1);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;color:var(--muted)}
-.cta{margin-top:90px;border-radius:24px;padding:56px 32px;text-align:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--btnink)}
-.cta h2{margin-bottom:10px}
-.cta p{margin:0 auto 26px;max-width:46ch;opacity:.9}
-.cta .btn{background:var(--btnink);color:var(--ink);border:0}
-.cta .btn.o{background:transparent;color:var(--btnink);border:2px solid var(--btnink)}
-.cta .btns{justify-content:center}
-footer{padding:40px 0;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:820px){.hero,.about,.proj,.price,.grid3,.steps{grid-template-columns:1fr}.hero{padding-top:36px}.hero .win{transform:none;animation:none}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}nav a:not(.btn){display:none}}
-.chip{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.chip img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--c1)}
-.chip b{display:block;font:700 15px Sora,sans-serif;line-height:1.3}
-.chip span{font-size:14px;color:var(--muted)}
-.me-card{display:flex;gap:20px;align-items:center;margin-bottom:26px}
-.me-card img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box}
-.me-card h3{font-size:22px}
-.me-card span{color:var(--muted);font-size:15px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj Kumar — Full Stack Developer, Software Architect & 3D Web Creator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#F4F3EF',
+            creamDark: '#E7E5DF',
+            ink: '#121417',
+            charcoal: '#121417',
+            charcoalCard: '#1A1D23',
+            charcoalBorder: '#2A2F3A',
+            doorBlue: '#2563EB',
+            doorObsidian: '#1E2229',
+            doorSage: '#5F8D6E',
+            doorAmber: '#D97706',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F3EF;
+      color: #121417;
+      overflow-x: hidden;
+    }
+
+    /* Mechanical Split-Flap / Flip-Board Role Box */
+    .flip-board-wrapper {
+      perspective: 1000px;
+    }
+    .flip-board {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #D6D3CB;
+      box-shadow: 0 12px 30px -10px rgba(18, 20, 23, 0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .flip-board::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(18, 20, 23, 0.08);
+      pointer-events: none;
+    }
+    .flip-animating {
+      transform: rotateX(-90deg);
+      opacity: 0.2;
+    }
+
+    /* Architectural 3D Doors Stage */
+    .doors-stage {
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+    }
+    .doors-stage.zooming-into-door {
+      transform: scale(2.6) translateY(-4%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .door-frame {
+      position: relative;
+      border-radius: 999px 999px 10px 10px;
+      padding: 8px 8px 0 8px;
+      background: linear-gradient(180deg, #272B33 0%, #15181E 100%);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      perspective: 1100px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .door-frame:hover,
+    .door-frame.active-door {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 65px -10px rgba(245, 158, 11, 0.22), 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Inner glowing portal behind each door */
+    .door-portal {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px 999px 4px 4px;
+      background: radial-gradient(circle at 50% 45%, #FEF3C7 0%, #F59E0B 35%, #121417 95%);
+      overflow: hidden;
+    }
+
+    /* Swinging 3D Door Leaf */
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px 999px 4px 4px;
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      box-shadow: inset -6px 0 18px rgba(0, 0, 0, 0.35), inset 2px 2px 6px rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Vertical wood/architectural panel grooves */
+    .door-leaf::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 999px 999px 2px 2px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent 16px,
+        rgba(0, 0, 0, 0.12) 17px
+      );
+      pointer-events: none;
+    }
+
+    .door-frame:hover .door-leaf,
+    .door-frame.active-door .door-leaf {
+      transform: rotateY(-28deg);
+      filter: brightness(1.08);
+    }
+
+    .door-frame.opening-wide .door-leaf {
+      transform: rotateY(-82deg) !important;
+    }
+
+    /* Brass Nameplate & Handle */
+    .brass-plate {
+      background: linear-gradient(135deg, #FDE68A 0%, #D97706 50%, #92400E 100%);
+      color: #121417;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .brass-handle {
+      background: radial-gradient(circle at 30% 30%, #FEF08A, #B45309);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Pull Cord Swing */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .pull-cord {
+      transform-origin: top center;
+      animation: gentleSway 4s ease-in-out infinite;
+    }
+
+    /* Room View Transition */
+    .room-panel {
+      animation: roomFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes roomFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+  </style>
 </head>
-<body>
-<div class="bar"><div class="wrap">
-  <a class="logo" href="#top">Suraj<i>.dev</i></a>
-  <nav><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="btn go" href="#contact">Hire me</a></nav>
-</div></div>
+<body class="antialiased selection:bg-ink selection:text-cream">
 
-<main id="top" class="wrap">
-<div class="hero">
-  <div>
-    <div class="chip"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAEsASwDASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAwABAgQFBgcICf/EAEUQAAIBAwIEAwUFBQYFAgcAAAECAAMEEQUhBhIxQQdRYQgTInGBFDJCkaEjM1JisXKCkqLB0RUkQ7LhFsI0RGNz0vDx/8QAGQEBAQEBAQEAAAAAAAAAAAAAAAEDBAIF/8QAHxEBAQEBAAMBAQEBAQAAAAAAAAECEQMSITFBBCJx/9oADAMBAAIRAxEAPwD1RFFFAUUUUBRRRQFFFFAUUUUBRE4mheIHjbwb4d+8t9S1H7TqSjI0+zAqVv73ZP7xE85cb+1NxlxJ7y20NaXDtm2wNA+8uWHrUIwv90D5wPWfEPF2gcJ2v2rXdYstNpY2NxVClvkOp+gnJOJ/a14P0rmp6HZX+uVRsHC/Z6P+J/iP0WeSLy9utSunu765r3Vy5y1avULux9WO8Dg5zA7Zr3tZcdakSml2ulaRT7FKRr1B9XOP8s0HVvF3j/XCwveLtXZG6pSre5X8kwJqYBjqpbOAdpQWveXV4/Pc3Neu/wDFVqM5/MmD5HYEqemxwekJhOXsDjcwdS7pe8UqBzgY2HSQEa1FMftCWbl5iBsFHbMVvUogZqKAoGTgneJLtKqMjLmo25LD7o85VvNQUVClDYJsdtz8zKLgvKBXK21NR5uxzL+ncU6zprKdH1rUtMcD/wCXu6iqfpma99s94MPuJcs6dJ/i5yMb4HaRXSNH9ojxO0EqG17/AIjSH4b+glUH+8AG/WdF4c9sa4Vkp8ScMU3XYNX06tgj192//wCU87uvNU/dv58wGfrI8ppZWqzsrb5wNpUe5OFPH3w94udKNtr1KyuX6W+oL9nf5At8J+hM6ElRKiK6MGVhkMDkEehnzVqUCqFuo7g7zZeDvFDjDgSop0LW7qhQBybSo3vaDfOm2w+mDIPoPFPPHAftb6ZftTtOM9OOmVTgfbbMGpQPqyfeT6cwnetH1vTeILCnqGk31tfWlUZStb1A6H6jv6QLsUUUBRRRQFFFFAUUUUBRRRQFFFFAUUUUBRRRQFFETicV8ZPaM03gU19E4eWjqmvLlXJOaFmf5yPvN/IOncjpA6Txnx7w9wBpZ1LiDUKdrSORTp/eq1m/hRBux/QdyJ5T8Svab4n4vNax4fapoGlNlc0n/wCarL/NUH3M+S/mZy3iHiXV+LdUq6trmoV7+9q/eq1T0H8KjoqjyGBMaBLwP8TEsxJZjliTkk+ZjqMjpEAcRwSICxJY2jDPlCBTiAyr1zGe4WkhCZzjBOeu8k9QUqZcnoJjKl0KqHChcYxAJUuGKFQxwTnMezYglFOGI6k4H1MqLVH3T1hqNUUjznc9MecijjmpVCg5SznqGzgSrVpMH6k9+uAJcavyqCoUMT9TKdZveFt8nrCBtX5SAtNceeIWncq4AKgY9TAZGw6YH6yxQs6rKagRGVd9yBCrdvdlCvwuF79wZepX1Jqhpmm3J1+EjK+o/wBpXtbNWXmPPSPXzEM+mI59/Rdedf4D1/0lQesTRIRqnMj/AIuXbEr1qaD40zy5iuCwqUW5ujYZekJUeiHFEZHMMBux8oVVI32ma4S424j4F1H7fw9qlexqk/tEU5pVh5Oh2b67+REw6rvEUMI9deF/tPaJxSaOmcUrS0TVXwi1ub/la7ejH92fRtvWdwVg4BUgg7gjvPmkV9PpOr+E3tB674eVKWm6maur8Pg4+zu2atsPOkx7fyHbyxA9rxTD8KcXaLxro1HWNCvqV5aVduZdmRu6up3Vh3BmYkCiiigKKKKAooooCiiigKKKKApF3WmpZmCgDJJOAIqlRKSF3YKqjJJOAB5zyP4++P1biqtccK8L3LJoiEpdXlM4N8e6qe1L/u+XUMv44e0nVu6lfhvga793bjNO61akfiqHulE9l836n8OOp85ZLEkknO/zkceckozKHHQDaOAJILH5doC2xEFjkSaL1gRAk1EcbSTEKpYnYDJgYvULg5akNgNsmUsgLn8pO5qGrULk7HpAgfAF6+UimVsnPcQhODtJ29o9Y7Lt5y+tjygbb9J5unqZtU0wRg5z6Rmpkds5mWt7DJ+IZl0WXIDingjrtPF8kaTxVr1G1dqgUdT2MuI9uFK9WxnDDBzCVLZ/ekrkEHbHaGttHrV3PMvLzdC2wnv3+PHpe8Y77UyPuz567kyT39RviRmVx+vzl670avZs3vUZSD18/lK9JUTqAB2HL0lmuvNzYLY3QuR+2A5qfX+YSV1QNS+VgfgJGCO0kyW7KGQ8rkcpx+MQ9uUDBX+PK8vzI/8A7KiNSmFqNy9PWQKZEMcnuW3I5vPf+sY9JUViMbQbDMOy7yDLvAz3AfiBr/hxrS6pod0U5sCvbVMmjcoPwuv9CNx2ntfww8VND8UNG+26ZU9zd0QBd2NRh723Y/8Acp7MNj6HInghlmS4Y4n1bgvW7fW9Eu2tb2gdiN1de6OPxKe4/wBd4H0ZimieEvivpfiloH2y3C22o24CXtiWy1Fv4l80PY/Q7ib3IFFFFAUUUUBRRRQFGJwMx5xf2jPGL/0Jov8A6f0avy6/qVM/Gp3s6B2NT+0dwv1PaBoftK+Nr3tW44G4busWyHk1O6ptvUbvQUj8I/Ee5+Hsc+dAexjLk5yT9e8ljAlDFcmSC4jjeOBt2gILJY8o6g57bSYGIDADHrHUbyWD844HzgNjygrvItXwN8Q4XJiqUuemw33UwNbqHAwesVBDUqAHpHqjLb/OFsqRqXAUbYO8816k6z1CmoRVVQMTJ2Ok/aCOYSlQenQHM7A+S+cydLiW3sgvwj6bmc2u38debmfrP2XD1HA+GHrcIVb0AUqnJ5Y6zDWnHlqGCsjKJtujcT29wycj/LMys1n7W+bjfyKFn4bi2Oax94evTAmWo8A1w2aXIQeoYZmwPrVL3IZnx65mOuvEK201WYYfk/WSb1a9emc/oFzwEjWzpWt85XCkE4B+U5frfCt5o18/LQapTB+53I9J1Sz8aNOuT7tkIJOMMJbu9c0bXVVa1FQrbZPUes0l3llqY28+XzGjXRqZblByOYYI9JapIRbio3kWIm1+IXDw05vfUQtSirfeGCJqDVzXs2Qtg+QHYTp8evadcfkx664v0qlOom2CxHNmJh5StpiOqMW6ED6Z3lwiaMldkPUSJUw5X1kGWABlkCCIZgRtIsNoGT4O4v1fgXiK217RK/urmgcMjbpWpn71Nx3U/psRuJ7u8POPdK8RuGqGt6W+A3wV7djl7eqB8SN8ux7ggz59cs3fwi8T73wu4oS+U1K+l3OKd/aqf3lPOzqP416jz3HeB70ilXStUs9a0621HT7incWl1TWrRqocq6EZBEtSBRRRQFFFETgZgYDjrjPTuAeF77iDU3xRtU+CmDhq1Q7JTX1Y7fme0+f/ABRxFqXF3EF7r2rVjVvL2oajnso6BF8lUYAHkJ1f2oPEw8W8WDhmwq82l6I7LUKnatddGPqEHwj15pxYb46wHWTjINpMD0xKEAJID0ixJqsBKsmFiUdoQCAwXIkgskFjgGAwXcSagY3/ACjqueuJIr3gardKVq1UPVGIl7RqGaZrMNjB6vbPRunqkZWruPniZazpe6sqKAfgBMz8l+NPHPoFOj7xi1Ryo7nMvLY6c9PDstNyNjUqBc/SY65Zy4CHGD1HaFvNNxXt7rTLjlqLg5LYZGHfeZ87+1p+fk6HVtEo1Me7+E/dYHmU/UTJ6RVelWVUYjymUu9K06tp9n9irZvqdP8A5qqRhKzZzkr+mdpUsLEjUKZUcoLDaeN2ca+OXrodDh++raIbw5KAdczQtUpqrOtVsAHJydp6E0+wStwmlFPxL+e041xnwx9mcvTY0ySSxYf0mGL2unefjXdB0iy1C7VWQnJ2LuqA/wCIib02hW2ninQIrW9RhlEqdG9VbcH6Tndxw5f1NRoV9FpPXJXlIYK4BIwchtvrNyu+HrzQ7Cxt6V4bgGmv2iiH5vd1Rv7xPLft33m+pedlc+L95Yya6OdWtL/Tqzllq0s0id+VhOMXNCrp97cWVRcPSco09BcMWtSvR984+LHXHeci8RrH7NxhfMgw1VwcDzwJ58Gu6sT/AE55mVR05WFFiybZ+FvMSwVG+0MtH3ahcYwMYjMuJ2uIArnMEV33lkoDBOu+IFdhk+sgy7Q7L3gyvaAEr9JArDlc5g2+UD0F7K/in9gvjwJqtfFvcs1XTXc7JV6tR+TbsB55Heepgc7z5r0bitZXFK6taz0K9F1qU6iHDI6nKsPUEAz3p4ReINHxI4Ks9Xyi3qD3F9SX/p11A5vo2Qw9D6QN0iiikCmjeM3Hg8POANR1ei6rfuv2ayU9677Kf7oy392bzPHftV8cNr/G9Lhy2qZs9ETFQA7NcuAWP91eVfq0DiWXqOz1HZ3YlmZjksTuSfUyS7RgJICUSH1k1G8isIOkB8bSaLnaMFk1XvnpAkF3kgAIlO8Io36wGAz5yarjEdRnpvJgZwYDY7SSr3MkFHpF92BhNXuRW95RVSAh29TMzb0gwWn5ACYa6p5u64J5Rscn1mbtW5a4PaYb+unEkqZ0R3bKrsd5at9CCkFgzemJndOqpUCgqCZn6NrTKZwBict3fx158c/WsJY/ZrYlkCDHTErafSFzf0kT+IZ+U2LXaSJaMScEDbM1jT7+30zUEJcMxxk5lnat5K9DaSPdaLbrucASjq/C9DX6b0gArsMqcd5iNG8SLFNKWhcKmEI+LPSbRp2q2rihd29ZKtJvhODnlmPOXro/ZXMbjw4+zXhp1aTUXB+8Fypm06LwStuAzBXbzAnRjSoXyBiFPltGKUrZd16ek00xjXhpdCytWVaSqT5dpxrjHRdLfiXUNQ1S6ektFaK29KkAalaqy42B7ADM7fqt2hpNjynKOIOHbfV9Xpao3Maq3VOjUHZaYpls/mDPGN+ttj1rHvyVzWsnu6roDzBSRnpmCIzD1fiqMQNiSR+ciV+HJGZ9WPjVWIxiQI9JYZdukgwxArMNoNh1h2TqZAjyEAJG/eCYeUOYPGIAag22nWPZo4+PB/HyaVdVgmm65i2fmOyVx+6b6klf7w8pyphIKzU6gdGKMpyrDqpG4I9cwPpSNxFNQ8JuM1494C0rWmZTcvS9zdAH7tdPhf8AMjPyYTb5BieK+IbbhPhvUtduyPcWFs9wwz97lGQo9ScD6z52alqNzrOo3WpXrmpdXlZ7iqx7u7Fj+pnrb2uOJzpXh9a6JScrV1i7VXAPWjS+Nv8AN7sfWeQFHSUSzgyY9YwEkogOo7wyj/xIqMnEJiBJRkQgXykVOIRfpAQUSab/AE3jDO2IVRvAYDcZhApHSNy4I/2hVGYDAbyQTJjqN/nJgCBitZtiSHRd2UZA74lihUy2frLd1bipTSpk/szzbf0lFG5WwZjufW/jvxn9LuCjDebVa3gKDJmi2tUq4IMzVK+93RJJwAN8zm3l2+PQnGN9Ua191R3JOT8pzqvQWreioxYVc9mmw6nr6XP7OkOYk7kyhpi2dtdrXus1cMCUU42+c1xLIx8mpq/GWstEXVrR7e+uKlAbN+zbv2yJ0/wp4W1TT7autyzmxXaiXbPPv1mpW9XQLhnuaFW65qiBQMAe6GevXebJw5xO/D1L3gqi4smPKuGyF+fkZnqdnGue5vXWNNuWoKUY7jYE95euL0VaZGwmpadxDbarRNW3fc9VPaWxfEjDHbtOfVs+OmSa/wCgNXuPd06h5thnaalrd0ul8G3l421e9q+7pb74xy5/7vymV1u6LU9s8ud5qHiGzULLSLE8oVqP2hz3ZjsM/ITTwY7ZKx/0eT1lsaGfiPWJht6YhOTB/wBpBl/SfSfJBY9RBkZhSASTIMOm0ATLBMmPSHIzv9YNv9IAiBiDYYENywZGMQANvB1BjeGYZ3+kG+4gegfZF4wNprGq8J16n7O8p/brYE9KiYVwPmpU/wB2epZ8+PDniR+EOO9D1pXKpbXae9wetJjyuP8ACxn0GBBGQcjzkHjr2tde/wCJ+I9vpSufd6VYopHYVKpLt/l5JxVcTavFnWP+PeJnE+oB+dH1CqiH+RDyD9FmqgdPWUTODJJv5SIEIsCarCLnykE6Qi4gTBwJNSc9IwAhFXMBKYZflIKohVXeETCggSarIg9OsKo6YhTInYD6wgQ5OYlBBHWE2J67bwHQbYYdt5i9QoLbVMqDytv8jMp8hnMBqFH39sSPvJ8Q9fOedTses65VC3rcrDMLqVw5snRCcsMbSgH2BEs0anvFw/Sc1jqmvnGBeyvEIKrgN1PlM3oPDVLUm93Wv2ov2GJeNNKtPlA7So1pd0n5qDsp7ET37rnEze362+y8M7NVf3utXVHl+6wpgg/7zE6hwhrekir/AMMuzeUKow61ByEjzxkiNo78Q166K11W5Oh2nTNI0/ktR9oJYnqTvmZ68nP1vzO58nGp+Gd5e0Lp6F0GTCnOe06HXvMA4fOes1utQp2d21aivKW6+sc32BlmO28w1Pa9esX1zxa1q+FDT6tZjuqELnznPNS1C51Sv7+6qmpUwF36ADsJmdf1U3ai3Q5UNlj8pgGH/wCidngxydcP+jye15AmGDkdJCoNsSbrg9dpEjpmbucDlPWM2esL59YNxkesAZB3kGXfeFxt33g33MARxjaBIyegh8Y3zIGABhtBOIeoCBnEB1gCZc7dM5E99eE/ED8T+G/Duqt8VWrZIlU9f2ifA36qZ4GbBnqn2aePLHTfDc6df1cPa39ZEGR9xgr/ANXMDyfVqvcValeoc1KrF2PmScn+sdR5SCnbBhAYEgMyajEgCMyY/KAVZOmpzIJ9IXGIExnaEUZ7Qan6Qi4B6wCqp3hF2PpIJ1hFwT26ZgTAyBn84VQRk7QakHELsN5Q5OR0+skO8YdOu/pHG3nmQTWEU9+8Euw67Ca/xNrjW4+x2zlah/eMDuo8oAa7ilXZcADmOIW3rqG3PWVa4LmVQ7UzjPymNnW/eNssmUupJGJtOnLZuuTyHE5lT1F0IXOJkbLXqluCC+3zmV8dbY8snx2zQ9Q00r7tqa5GwyBM3Ur2RofA6jIJOJwJOKKtKoWFQzIUePKlOnyFiS22PSZ68VrSebMdF1W7t1zy4Ge+Zqt3qzVqhoW3xMQTnsoHnNXueI7q+Jp0ySWOwz0mwaNpn2XSriu7F6rplj85Zj1515vk9u8U+c4ydye56yDMMZ2k6mAesgcY3ndHAh5wfXyhSB1zIIAYED07QTAg94VgMn8pA48oAic9pAj/AGhG3J6ecGcQIMBjOINoRj27wZG+39ekAL5I3gmGIZht1gjvmABtukt2Ou32l0jRtH5UZuc/PAH+glR4MqcwBL3kgN4w9JNYDjeEWRAxJrAJTONjiGG8CsIh6QCgSajOJAdN5NNunSAVAOvf1hRnsINTv036Sa9u8Ao8oRT2gQciTHnmUFXy2ks7wD1Vprl2CgdSx2mF1TXwgNKzILHrU8vlILeta0LEGhQYGueuOif+ZqLMatyvOSxZgWJ77xyxdiScnzz1kAcVkPrJaRsL4O+JUrIDC0K2VAMd1BBmP5XTZ2KZU9t5AE53GJaK79IxoZIwJevHqARzecNQtKtU/s0+ply2seZhkfnNo0fTEypZc79BPOt8es+PoXD3D7qy1KgBPrNq16oNL4YuqwwOVVx65YDeX7CwSnTBI7TE+ICNU4YvaNPOQgb6Ag/6TCa7qOm49cVr9C4W7oLWTo3UevlJNnHTE1rh/UzSVUqN+zfY/wAp85spYHvn1n0HzkWzkjaRIIP17R+beMTiBBt8wY67CSYg5G8HntIIv84MnMIQcH8pDvmAMyDNgDIkyYFzkwIv0OIBjvkdIfbEEYAHO8j1k3H1gi2CdoAEJMKsta9pr6Lr2o6ZUGHs7qrbkeXI5H+kpj1gFDZPQQgO3nAg4hEPSAVRvCoN4JZNW+cA2cSaNK7V6VIZd1X0Jgn1ShTzyhnP5CBkQw2Mm1RVGSQPUnpMBV1as2eQBP1Mp1bl6xzUdnPqY6Ngq6za0CfjNQjoEH+sx9fiOs2VoU0pjzPxH/aYsnMgVOI6CV7qtctmtUZ/7RgmaIbxjIGBxkyLn4lPkZKMy7SDIUWJQHvLNJ+YYMq0FI28pYVCD3mdjeUbAAk6APPjGRIpTLCW7SkefcTxa0k6zem6capGF29Zt2laaqEcx39JhdGUKFG+ZttoOSnnE59adOMrOFpJgTBcSZqabdA7hqbL+YmZ5WqHABzMXxPSFDS6hcgbY69SdgPznnP6uvxxmxUoSh8sj88TNWGrNQK0qmTT8+6f+Jjb+2bT9ce1YENTAVgexxv+uZI/C2Np9Kfj5d/W0B1cB0IIIyCO8ZienXE12jcVbds03KjyzL9HVhstVCP5hPSMj1kCT2kVrLVAZTkeYMfm36wGc/D/AFgiesmzA/7Qb9JBBid5Bh6flHbaQbb1gRbEGekk25g2gDYwbFVOCMybNib/AOHnhTdceaLX1OkrctK5a32GeiI3/ugB9oHRToni9xDT5SKd1VS9Q42IqICf83NOfLt3nor2yOH/AHGqcP8AESLtcUqljVIHdDzpn6M/5Tzn0GYBBJjaDUxqr8lNmgTa6VchRnEqvd1XJBYj0G0ArHfeO64ZT5jEBiTk56xjmSxH5YEFGY5EmFxI4yYET06SJ2BMKRIFYEA6HoRERtE1FWO4+sdKQp7DP1MggRiOq8xAPTMmwBEVIfFiBcuaVWjb0b6kAy7Uqu23N2J+YBGfNTL2nXVpe4TnWnUP4HOM/I9JLQrmjVuKujX7P9ku/u8uAVfAwRkgdQDucfD6zEajp9XTLypa11w6HYjoyncMPQjBBnm56953ctxtdGcsAVyD09Zk6HDzk5UH8pouma9qWl4FrdNyD/pv8S/kZtum+KNzbgC70q1r4O7U3NMn+onPrxa/jpx5sf1t+l6PURhlZtdpo71FCgYHpOdt4yU6W9Hh9ebze4yP0WULzxq4nrUjSsRZ6crfio0uZ/8AE2f0Ezng3a1v+jEjrGsPpnC9j9r1S5p0FOyKT8bnyUdSZznT9aqca8Ti7dPs+i6QDcsrno2CFZiCNxgtjP4dsnY89vNQvtavTXvLi4vLmod2qMXdj5Td9fVeCeDqfDuANT1AmrekdVXoUPcdOT1CsQSGGOnx+GY/9c3k8938n455qN+2oa7XvQMCtVZ1BAGFzsMD0xLpBKhvOYtxi5Q+szNABqWDuJtHOCDn5yJyD3xCvT92Yxwdt5QqVVqZyrFT6S/S1ID94nX8Q/2mM8wO3WODtAzaVUqjmRgwjMc9DMQtQqcgkH0llLxh9/f17wLbbg5g2IjCsr9D8xGfpIIN3kDv02jE7esgWx1gDc5OMz2t7M+jDR/CLSqlVMVNQqVr1sjfDOQv+VVniy2tKt/d0bW3UtWuKi0aYHdmIUfqZ9GNA0ijoGh6fpFAD3VjbU7ZCB1CKFz+kUaF7RnCZ4s8KtVWlTL3Wm41GgAN80/vAfNC4nhjOR6T6Y1qNO4ovRqoHpupVlIyGBGCPynzz8ReEqnA3G+rcPVFPJa1z7gn8VFvipn/AAkD5gyDXF2gbyoQFXPrDHb5SjVY1GLHvKIoe8PjnpE43G8Apli3YHY9DJA3KTvFymJGyN+20kSOuJRE7RAdzF17RwIC+kGzEVFG2D/WF5e0FcKQmf4TmBJuo6RivlHXDgGTAgDKHEamMOMQ5G0Gu1SBK8T9qhGx5QcjtNttGtuO9MFrd11o65ZoTSrVW5UroN2Dsc+p5mICk+RONUuvvUj5giQpu1CslVGKOjBlYdVI6GQNdWVexuqltdUHpVaTFHp1FKsjeRB6GRG3TmHyM3Ohr+jcS2i2nE9OpQu0UilqVD75wCQrZ2Ysx35yAoHwlekhceGupcr1dOvdN1G2AdxVS4FIlFIBflfHw5YAEEgnpmU41PlOPvtI8gJ6kjvkzc7fwr4kNRluqVpZrTWozNVuFYgU2VX+FOYkqXUEdt/KZelbcH8AVTVuatPiLVqTMoo02Bo03V2U9MgZXldXyxBH3I6p+FdApcEaVT4r16m9O4YBrC2zyOCc4fB/EcNykZNMrzMMECaNq2p3Gr3ta8uipq1WzhRhUHQKo7KBsB2Al7iTinUeKr5rzU63PUJJVF2VSepA82O7Md2O5mHHXYSxFO5HLUp/OZi3PwjEw94fjB8mmWtTlI/oJUGcytVSozBQ4VO5A3MsO3n2gy4cAgwAhFRcKMCLPaTCgnyJkD1xAcGTB2gxJAwCA94QVyQAd5XDddzGD4PWBZDh1yJB5Xo1MIpJOCT/AFhXMg6T7OvCrcU+KemGoha20sHUa223wYCD6uy/kZ7jnCvZN4L/AOD8GXPEtxTxca1V/ZEjcW9MkL+bc5/Kd1kCnm/2u+AmurHTuNbOn8dniyvsDrSY5pufkxK/3xPSEx/EGh2PEui3uj6lRFazvaLUKyHurDt6jqPUQPmzcOFptjqdpUAyN5nOO+Gb7grinUeHdQUivY1igcjAqod0cejLg/WYJTAYriGtyeYRBciMilWlE8ctZ1265/OSMHctyXCn+JQYQEQI/KP1G8cbRHaBMdJCqvMpEku8RgBtPulT1XaHIldP2dyR2YS1jECODiQA+OGxtmDI+KBK6GKVNvJsQbr8OYWuOazb+UgyC/FSlDKeZflC29atbZe3r1qDdzScrn546yvSPK+POEHwtiAa41K8uMJcXVzXXJOKtVmGTuTgnr6wYYlB5DtBVd8GTpHKwHLAGOuRIEZPnJqTKKl55+sylmfhBmLu/uGZGwbNIfITz/RZcZJgGTfIODLBMExzvPQgoPNv2gwdxmE6hjAsN5BLOYmOFkcSNRtpOiSvmQdwqEyAfaQrN8GM9cDEAgblt0HmJsXBfDN3xxxLpeg2QPvb+stMsP8App1d/wC6oJ+k1qs2AFHYT1X7Ifh21npVzxvqFDFW85rbT+YdKIPx1B/aYYHop84HoTSNLtNE0u00yxpCla2lFKFFB+FFGAPyEuRRSBRRRQPP3tX+FDcS6CnGWk0ObUtIpFbpEG9e1zkn1KEk/wBkt5CePk3XIIn1AqItVGR1DKwwQRkEeU8L+0F4Qv4ZcWG806gRw9qjs9qQPht36tQJ9Oq+a/IwOTrWwcGFVgTkdZF6QbcQaMUODAneH90fnJUmyIK6OUU+sVJsQLX5RjnvHQ5EY9NpQ6nAkw2YISQgBuBjDj8LZ+ktqcqD12gai86keclZnmogHqNjANtywRHeF5duv0kWUecB2HNa1R/LmAt25kIlmn91x5giU7X4XIPSUOwIIbGMQrbgN6ROBlhGVvgECL4j0yOgOJFzsNxGXZtoBht85LAxIKR1jmUVrsfCRL2mn9kO20qXG6tLWnfuVPpJ/RcYbwZk2O+0EzYPSAzEBD6mBYyVU/CvzgmyDJQ4O8hWIAkgcwNd+0B1PpBueaoo9cxK0LY21xqF9StrWjUr3FVxTpUqa5ao7HAUDuSYG1eFvh7eeKHG1noVDnS1z769rqP3FBSOY/M7KPUifQfTdOtdI0+20+xoJb2trSWjRpIMBEUYAHyAnPvArwno+FvCa0rhUfW7/FbUKq7gNj4aSn+FMkepJPedKkCiiigKKKKApguNuDdK494bvNA1ih7y2ulxzD79Jx92op7Mp3H5dDM7FA+dPHnAOr+G/EtxoWs0/iT46FwowlzSJwtRfn3HY5E1e4pDqs+hPit4XaT4p8Nvpl8BQu6RNSzvVXL21T/VT0Ze49QDPB/F/Cur8CcQXOha7aGhd0D1G6VUP3XQ91PY/Q7gwNeqNmmQYyNiPccpBIkFOwgXKT7SZ84Cm2BJ83bMoluBJKd4Mt9Y+YBSYK2Jp1nXz+IRwYMtyVqbds4MC9mRJkxhhnvBvAJT+9KO6Vc+su0DvKdXao2OxMA9Xcg+Yg12Bkgean8oMEgyhEdNhEDvGJ+KMDvAIDgwgMEDCD07Sgdb7jS1pn7gZHaVHbKtLWnN+wEn9FxtvSCfEk7SDHIgBqncD0gicmTqHf6QOcmQSLYgKzZOxhHMr7s5ECSsAOuJ609l/wAD20K2pcccR2pGpXC82nW1UYNtSYfvWHZ2HQdlPmdtX9m/2fH1irbcacW2hXT0Iq6fYVl/+JPUVXB/AOqg/e69OvrYDEgQGIoooCiiigKKKKAooooCmjeK/hJofitoRsdRUW19QBazv6aA1Ldv/ch7r39DgzeYoHzX4+4B17w512rouv2ho1Vy1Kqu9K4TOzo3cfqOhwZridJ9JeP/AA74f8SdDfSOILT31PdqNVPhq27/AMaN2P6HuDPEXiz4GcSeFV5UrV6LX+hs+KOp0U+DfotQfgb57HsTA56phFIxAqZNSIBCY+ZHIi7yiZOBB3G67SfUdJCovwwLtu/PSVs5yN4z+Ur2FTZlPYy047wFRO8rXG1Z8fOWKf3pWutqx9RAnRfqJEjfMhSODJucSiLH0jesRJzGB2kBEOYQHciV0JBhA28oaocI8s6ecURKdY/A0s2RxSEC2zSB+7mInfEbtArVGy5wZEnlG+3zkXYlm379oXTNKv8AXNRoabplnXvb24bkpUKCFnc+g/16CQV6lQdjPSXgB7NT37W3FfHFoUttqtnpVZd63cVKwPRe4Q9ep22O4eCPsx2XCLUOIOMEo3+tLipRs9noWTdiez1B59B2z1nfwMCQMqhFCgAADGAI8UUBRRRQFFFFAUUUUBRRRQFFFFAUDd2dvf21W1u6FK4oVlKVKVVAyOp6gg7EQ0UDy94ueyStT32seHxCPu76PVfCn/7Lnp/ZbbyI6TzHqel3+h39bT9Ts7iyvKB5alCvTKOh9QZ9PZq3HPhnwr4i2P2XiLSaNyyjFK4X4K9H+xUG4+XT0gfOQNmSByZ3fxE9kfibh96t5wlWGv2AywoMRTu6Y8sfdqfTB9Jwy9sL3S7ypZX9pcWl1SOHoV6Zpuh9VO8CIOBHbcecGGks7R0DpMadwPJtpfY/CJjq2xBHY5l+m3vKYPmIgVPrmAvNqo75EMDgwN6DlTKBo2CIc4ZZUBlhD8MSiLHBxtIg4BMlU6yA6YMCYIIzFnB3jJ0jMd4CrH4Cess2Z+DrKVQ/DiW7Tank7AdzAtE56SDtyoT5CbrwH4QcY+IlRDo+lVEsifiv7rNK3UeYYjLfJQZ6X8O/Zc4U4UNK+1/HEWpIQw9+nLbU2/lpfi+bk/IQPN3hh4C8W+JtWlc0bdtM0Vj8epXSEKw/+mvWoflges9h+GnhDwx4Xaf7nR7X3l7UUC41CuA1et6Z/Cv8owPn1m6pTSkqoihVUAAAYAHkJKQKKKKAooooCiiigKKKKAooooCiiigKKKKAooooCiiigIjPWa/xbwDwxxza/ZuItEs9RUDCvVTFSn/ZcYZfoZsEUDzVxf7GOm3L1LjhLiCvYsdxa6gvvqfyFRcMB8w041xR7OviVwvzPV4dq6jbrn9tpji4BHnyj4x/hnvqKB8vr+1uLGs1vd0K1tWXZqddCjD6HBkrKpmmUPafS/VuH9H12l7rVtKsdQp4xy3VulUf5gZoep+zl4X6yzO3C1CzqZ+/ZValD9FYD9IHhH8QkLrcLPWPF/stcDaVbm4s7zXqRz903KMP81MmcK4p4B03Saz06NzeuFYgc7J/oogc4J3hqbZGIS5tUo1nRSxAONzMjoej0NRqctWpVXf8BH+oMgxT7SBbAneeA/AjhvikUzfX+srzZyKNWkv9aZnZ9L9kzwxseV69lqeodDi6vWx+ScstHh7nAO5Az57TZeHPDfjDjAqNC4b1O+U/9VKBWmPm7YX9Z714f8LOBuGjzaTwpo9q46VBbK9T/E2T+s2sKFAAAAGwHlA8c8K+xvxbqrJV4j1Ww0WgfvUqJ+01vlthB/iM7twN7OHAPBHJWGnNrF6u/wBp1Miryn+VMBF/LPrOoxQGRFRQqqFVRgADAAjxRQFFFFAUUUUBRRRQFFFFAUUUUD//2Q==" alt="Suraj Kumar" width="56" height="56"><div><b>Suraj Kumar</b><span>Full stack developer · Jalandhar</span></div></div>
-    <div class="badge"><b></b>Taking new projects in Jalandhar and online</div>
-    <h1>I build websites and software for <span class="rot" id="rot">your business</span></h1>
-    <p class="lead">Your website or tool is built free. You pay only ₹999 a month to keep it online, safe and updated.</p>
-    <div class="btns">
-      <a class="btn go" href="https://wa.me/916239610838?text=Hi%20Suraj%2C%20I%20want%20a%20website%2Ftool%20for%20my%20business" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <a class="btn" href="#work">See live projects</a>
-    </div>
-    <div class="mini"><span>₹0 to start</span><span>Live in days</span><span>Hindi, Punjabi, English</span></div>
-  </div>
-  <div class="win" aria-hidden="true">
-    <div class="dots"><i></i><i></i><i></i><em>your-business.com</em></div>
-    <div class="scr">
-      <div class="lbl"><span>Warehouse rack view</span><span>3D</span></div>
-      <div class="rack"><i></i><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i class="a"></i></div>
-      <div class="lbl"><span>Orders this week</span><span>+18%</span></div>
-      <div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:88%"></i><i style="height:76%"></i></div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-ink border border-charcoalBorder text-cream px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toast-msg" class="text-sm font-medium">Copied!</span>
     </div>
   </div>
-</div>
 
-<div class="strip">
-  <div><b>₹0</b><span>to build your site or tool</span></div>
-  <div><b>₹999</b><span>per month, all included</span></div>
-  <div><b>2</b><span>live projects you can open</span></div>
-  <div><b>100+</b><span>daily shipments I manage</span></div>
-</div>
+  <!-- =====================================================================
+       1. TOP NAVIGATION & EDITORIAL CREAM HERO SECTION (#F4F3EF)
+       ===================================================================== -->
+  <div class="bg-cream text-ink">
+    <!-- Minimal Sticky Top Navbar -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-black/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <!-- Brand Monogram -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-ink text-cream font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition">
+            SK
+          </span>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-ink">Suraj Kumar</span>
+        </a>
 
-<section id="services">
-  <h2>What I build</h2>
-  <p class="sub">Simple things that fix real problems in a business.</p>
-  <div class="grid3">
-    <div class="card"><div class="ic">🌐</div><h3>Business websites</h3><p>Shops, clinics, gyms, coaching centres and factories. Fast on phones, easy to find on Google.</p></div>
-    <div class="card"><div class="ic">🧰</div><h3>Custom tools</h3><p>Calculators, planners, billing and inventory tools made for the way you work.</p></div>
-    <div class="card"><div class="ic">📊</div><h3>Dashboards</h3><p>Power BI and Excel reports that update themselves, so you see numbers, not paperwork.</p></div>
-    <div class="card"><div class="ic">📱</div><h3>Web and mobile apps</h3><p>Laravel for web apps, Flutter for Android and iOS apps.</p></div>
-    <div class="card"><div class="ic">⚡</div><h3>Automation</h3><p>Zapier and workflow setups that remove repeated manual work.</p></div>
-    <div class="card"><div class="ic">🛡️</div><h3>Care and updates</h3><p>Hosting, fixes and changes every month, so your site never goes stale.</p></div>
+        <!-- Center Navigation Links (Inspired by Reference Video) -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-neutral-600">
+          <a href="#top" class="text-ink font-semibold hover:text-black transition">Home</a>
+          <button onclick="jumpToDoor('web')" class="hover:text-ink transition">Web Development</button>
+          <button onclick="jumpToDoor('software')" class="hover:text-ink transition">Software &amp; 3D</button>
+          <button onclick="jumpToDoor('ai')" class="hover:text-ink transition">AI &amp; Automation</button>
+          <button onclick="jumpToDoor('sap')" class="hover:text-ink transition">SAP &amp; Dashboards</button>
+          <a href="#my-story" class="hover:text-ink transition">My Story</a>
+          <a href="#pricing-hire" class="hover:text-ink transition">₹999/Mo Plan</a>
+        </nav>
+
+        <!-- Right Quick Action -->
+        <div class="flex items-center gap-2.5">
+          <a href="tel:+916239610838" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-black/15 text-xs font-mono font-semibold text-neutral-700 hover:bg-black/5 transition">
+            <i class="fa-solid fa-phone text-[10px]"></i>
+            <span>+91-6239610838</span>
+          </a>
+          <button onclick="openHireModal('₹999/Month All-Inclusive Website & Software Plan')" class="px-4 py-2 rounded-full bg-ink hover:bg-neutral-800 text-cream text-xs font-semibold transition shadow-sm">
+            Hire Me
+          </button>
+          <button id="mobile-nav-btn" aria-label="Open Navigation" class="lg:hidden p-2 rounded-xl border border-black/15 text-ink">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-nav" class="hidden lg:hidden bg-cream border-t border-black/10 px-4 py-4 space-y-2 text-sm font-medium">
+        <a href="#top" class="mobile-item block px-3 py-2 rounded-xl hover:bg-black/5">Home</a>
+        <button onclick="jumpToDoor('web')" class="mobile-item w-full text-left block px-3 py-2 rounded-xl hover:bg-black/5">Door 01: Web Development (The Star Gym)</button>
+        <button onclick="jumpToDoor('software')" class="mobile-item w-full text-left block px-3 py-2 rounded-xl hover:bg-black/5">Door 02: Software &amp; 3D Tools (Holo-Ops 3D)</button>
+        <button onclick="jumpToDoor('ai')" class="mobile-item w-full text-left block px-3 py-2 rounded-xl hover:bg-black/5">Door 03: AI &amp; Automation</button>
+        <button onclick="jumpToDoor('sap')" class="mobile-item w-full text-left block px-3 py-2 rounded-xl hover:bg-black/5">Door 04: SAP &amp; Dashboards</button>
+        <a href="#pricing-hire" class="mobile-item block px-3 py-2 rounded-xl hover:bg-black/5">Hire Me &amp; ₹999/Mo Plan</a>
+        <a href="#my-story" class="mobile-item block px-3 py-2 rounded-xl hover:bg-black/5">My Story (2026 – 2022)</a>
+      </div>
+    </header>
+
+    <!-- Main Hero Grid -->
+    <section id="top" class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Typographic Headline + Mechanical Flip-Board -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-neutral-600">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span>Available for Hire &amp; ₹999/Mo Plans</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-ink leading-[1.03]">
+              Hi, I’m Suraj.
+              <span class="block mt-1">I am a</span>
+            </h1>
+
+            <!-- Mechanical Split-Flap Role Display (Matches Video Aesthetic) -->
+            <div class="flip-board-wrapper pt-2">
+              <div class="inline-block max-w-full">
+                <!-- Top Mechanical Binding Rings -->
+                <div class="flex justify-between px-4 -mb-1.5 relative z-10">
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-3 rounded-full bg-neutral-400"></span>
+                </div>
+                <div id="role-flip-card" class="flip-board rounded-2xl px-6 sm:px-9 py-4 sm:py-5">
+                  <span id="role-flip-text" class="text-2xl sm:text-5xl font-extrabold tracking-tight text-ink block whitespace-nowrap">
+                    Full Stack Developer
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-neutral-600 text-base sm:text-lg max-w-xl leading-relaxed">
+            Hire me to build your <strong class="text-ink">business website, custom software dashboard, or internal company tools</strong>. Get your website built for <strong class="text-ink">₹0 upfront</strong> with an all-inclusive <strong class="text-ink">₹999/month</strong> hosting, maintenance &amp; unlimited updates subscription.
+          </p>
+
+          <!-- Hero Action Buttons (Exact Video Pill Style) -->
+          <div class="flex flex-wrap items-center gap-5 pt-1">
+            <button onclick="openHireModal('Start a Project — Website / Software Dashboard')" class="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-ink hover:bg-neutral-800 text-cream font-semibold text-sm shadow-lg transition group">
+              <span>Start a project</span>
+              <span class="w-8 h-8 rounded-full bg-cream text-ink flex items-center justify-center group-hover:translate-x-0.5 transition">
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </span>
+            </button>
+
+            <a href="#doors-section" class="text-sm font-semibold text-neutral-700 hover:text-ink underline underline-offset-4 decoration-neutral-400 hover:decoration-ink transition">
+              See my work
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Portrait Card (Uses Suraj's Uploaded Image) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <div class="rounded-3xl overflow-hidden bg-white border border-black/10 shadow-2xl aspect-[4/5] relative group">
+              <img
+                id="hero-portrait-img"
+                src="WhatsApp Image 2026-12-04 at 6.43.01 PM_2.jpeg"
+                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='WhatsApp Image 2026-12-04 at 6.43.01 PM.jpeg';}else{this.src='https://placehold.co/600x750/121417/F4F3EF?text=Suraj+Kumar';}"
+                alt="Suraj Kumar — Full Stack Developer & Software Architect"
+                class="w-full h-full object-cover object-top"
+              />
+              <!-- Subtle Bottom Editorial Gradient & Tag -->
+              <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/75 via-black/30 to-transparent text-white flex items-end justify-between">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-amber-300 block">Jalandhar, Punjab</span>
+                  <span class="font-bold text-base">Suraj Kumar</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-mono">
+                  MCA • BCA (Hons)
+                </span>
+              </div>
+            </div>
+
+            <!-- Floating Interactive Tag (Like "My pretty cat" badge in video) -->
+            <button onclick="openHireModal('₹999/Month Subscription Plan Inquiry')" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-cream text-xs font-mono font-semibold shadow-xl border border-white/15 absolute -left-6 bottom-16 hover:scale-105 transition">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>₹0 Build • ₹999/Mo</span>
+            </button>
+
+            <!-- Photo Replace Helper if Deployed Separately -->
+            <div class="mt-3 text-right">
+              <input id="portrait-file-input" type="file" accept="image/*" class="hidden" onchange="previewCustomPortrait(event)" />
+              <button type="button" onclick="document.getElementById('portrait-file-input').click()" class="text-[11px] font-mono text-neutral-500 hover:text-ink transition">
+                <i class="fa-solid fa-camera mr-1"></i>Swap Photo Preview
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hero Metadata Strip (Exact Video Layout) -->
+      <div class="mt-14 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono uppercase tracking-widest text-neutral-500">
+        <span class="flex items-center gap-2 font-semibold text-neutral-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          AVAILABLE FOR WORK
+        </span>
+        <a href="#doors-section" class="hover:text-ink transition">SCROLL TO OPEN DOORS ↓</a>
+        <span id="live-ist-time" class="font-semibold text-neutral-700">JALANDHAR, INDIA • --:-- IST</span>
+      </div>
+    </section>
   </div>
-</section>
 
-<section id="work">
-  <h2>Live projects</h2>
-  <p class="sub">Open them, click around, and see what you would get.</p>
-  <div class="proj">
-    <article class="win">
-      <div class="dots"><i></i><i></i><i></i><em>holo-ops-3d.vercel.app</em></div>
-      <div class="scr"><div class="rack"><i class="a"></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="a"></i></div><div class="bars"><i style="height:50%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:90%"></i></div></div>
-      <div class="info"><h3>HOLO-OPS 3D</h3><p>A 3D tool for warehouses, factories and logistics teams. Find a rack, work out how many boxes fit on a pallet, and plan how to load a container or truck.</p>
-      <div class="chips"><span>Rack locator</span><span>Pallet calculator</span><span>Container loader</span></div>
-      <a class="lnk" href="https://holo-ops-3d.vercel.app" target="_blank" rel="noopener">Open live tool</a></div>
-    </article>
-    <article class="win">
-      <div class="dots"><i></i><i></i><i></i><em>thestargym.vercel.app</em></div>
-      <div class="scr"><div class="lbl"><span>The Star Gym</span><span>Join today</span></div><div class="bars"><i style="height:90%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:45%"></i><i style="height:85%"></i></div></div>
-      <div class="info"><h3>The Star Gym</h3><p>A modern website for a gym that works on every phone, so members can see the gym and reach out in a tap.</p>
-      <div class="chips"><span>Mobile first</span><span>Fast loading</span><span>Hosted online</span></div>
-      <a class="lnk" href="https://thestargym.vercel.app" target="_blank" rel="noopener">Open website</a></div>
-    </article>
-  </div>
-</section>
+  <!-- =====================================================================
+       2. 'MAGIC HAPPENS BEHIND THE DOORS' INTERACTIVE 4-DOOR SHOWCASE (#121417)
+       ===================================================================== -->
+  <section id="doors-section" class="bg-charcoal text-cream py-20 sm:py-28 relative overflow-hidden border-t border-charcoalBorder">
+    <!-- Subtle Top Ambient Spotlight -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[280px] bg-amber-500/10 blur-[120px] pointer-events-none"></div>
 
-<section id="pricing">
-  <h2>One simple price</h2>
-  <p class="sub">No big bill at the start. If you do not like the work, you have lost nothing.</p>
-  <div class="price">
-    <div class="plan">
-      <div class="amt">₹999<small> / month</small></div>
-      <ul><li>Website or tool built for you at ₹0</li><li>Hosting and your site kept online</li><li>Bug fixes whenever something breaks</li><li>Small changes and updates</li><li>Support on WhatsApp</li></ul>
-      <a class="btn go" href="https://wa.me/916239610838?text=Hi%20Suraj%2C%20I%20am%20interested%20in%20the%20999%20plan" target="_blank" rel="noopener">Start for free</a>
+    <!-- Decorative Hanging Golden Pull Cord on Right (Matches Video) -->
+    <div class="hidden md:flex flex-col items-center pull-cord absolute top-0 right-12 lg:right-20 z-20 pointer-events-none">
+      <div class="w-[1.5px] h-32 bg-gradient-to-b from-amber-300/30 to-amber-400"></div>
+      <div class="w-2.5 h-5 rounded-full bg-gradient-to-b from-amber-300 to-amber-600 shadow-lg"></div>
     </div>
-    <div class="why">
-      <div class="card"><div class="ic">🏭</div><div><h3>I understand operations</h3><p>I work in logistics every day, so I build tools that fit real work.</p></div></div>
-      <div class="card"><div class="ic">🤝</div><div><h3>One person, direct talk</h3><p>You speak to the person who builds it. No middlemen, no waiting.</p></div></div>
-      <div class="card"><div class="ic">🚀</div><div><h3>AI makes me faster</h3><p>Over 2 years of using AI tools means your project is ready sooner.</p></div></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+      <!-- Section Title -->
+      <div class="text-center mb-14 sm:mb-16">
+        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+          Magic happens behind the doors
+        </h2>
+        <p class="text-neutral-400 text-xs sm:text-sm font-mono mt-3">
+          Hover a door to peek inside • Click any door to step into the project room
+        </p>
+      </div>
+
+      <!-- STATE A: THE 4 ARCHED DOORS STAGE -->
+      <div id="doors-stage" class="doors-stage">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8 max-w-5xl mx-auto">
+
+          <!-- DOOR 1: COBALT BLUE — Web Development -->
+          <div class="door-frame h-72 sm:h-96" data-door="web" onmouseenter="previewDoor('web')" onclick="enterDoor('web')">
+            <div class="door-portal">
+              <div class="door-leaf bg-gradient-to-b from-[#2563EB] via-[#1D4ED8] to-[#1E3A8A]">
+                <div class="brass-plate px-3 py-1.5 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-center max-w-[82%] z-10">
+                  Web Development
+                </div>
+                <span class="text-[10px] font-mono text-blue-100/80 mt-2 z-10">The Star Gym + More</span>
+                <div class="brass-handle w-3 h-3 rounded-full absolute right-3.5 top-1/2 -translate-y-1/2 z-10"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOOR 2: OBSIDIAN CHARCOAL — Software & 3D Tools -->
+          <div class="door-frame h-72 sm:h-96" data-door="software" onmouseenter="previewDoor('software')" onclick="enterDoor('software')">
+            <div class="door-portal">
+              <div class="door-leaf bg-gradient-to-b from-[#272B33] via-[#1E2229] to-[#111318]">
+                <div class="brass-plate px-3 py-1.5 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-center max-w-[82%] z-10">
+                  Software &amp; 3D
+                </div>
+                <span class="text-[10px] font-mono text-neutral-300 mt-2 z-10">Holo-Ops 3D &amp; SaaS</span>
+                <div class="brass-handle w-3 h-3 rounded-full absolute right-3.5 top-1/2 -translate-y-1/2 z-10"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOOR 3: SAGE GREEN — AI & Automation -->
+          <div class="door-frame h-72 sm:h-96" data-door="ai" onmouseenter="previewDoor('ai')" onclick="enterDoor('ai')">
+            <div class="door-portal">
+              <div class="door-leaf bg-gradient-to-b from-[#6B9E7B] via-[#5F8D6E] to-[#3E614A]">
+                <div class="brass-plate px-3 py-1.5 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-center max-w-[82%] z-10">
+                  AI &amp; Automation
+                </div>
+                <span class="text-[10px] font-mono text-emerald-50 mt-2 z-10">Gemini • Whisper • AI</span>
+                <div class="brass-handle w-3 h-3 rounded-full absolute right-3.5 top-1/2 -translate-y-1/2 z-10"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOOR 4: WARM AMBER — SAP & Dashboards -->
+          <div class="door-frame h-72 sm:h-96" data-door="sap" onmouseenter="previewDoor('sap')" onclick="enterDoor('sap')">
+            <div class="door-portal">
+              <div class="door-leaf bg-gradient-to-b from-[#F59E0B] via-[#D97706] to-[#92400E]">
+                <div class="brass-plate px-3 py-1.5 rounded text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-center max-w-[82%] z-10">
+                  SAP &amp; Dashboards
+                </div>
+                <span class="text-[10px] font-mono text-amber-50 mt-2 z-10">Power BI • ERP • Excel</span>
+                <div class="brass-handle w-3 h-3 rounded-full absolute right-3.5 top-1/2 -translate-y-1/2 z-10"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Door Preview Spec Strip (Updates on Hover like Video) -->
+        <div class="max-w-4xl mx-auto mt-10 rounded-3xl bg-charcoalCard/90 border border-charcoalBorder p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span id="door-preview-badge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold">DOOR 01</span>
+              <h3 id="door-preview-title" class="text-xl sm:text-2xl font-extrabold text-white">Web Development</h3>
+            </div>
+            <p id="door-preview-desc" class="text-sm text-neutral-400">
+              High-converting websites &amp; interactive local business portals — including The Star Gym (Jalandhar) and ₹0 Build + ₹999/mo managed websites.
+            </p>
+            <div id="door-preview-bullets" class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder text-xs font-mono text-neutral-300">✦ The Star Gym Live Portal</span>
+              <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder text-xs font-mono text-neutral-300">✦ ₹0 Build + ₹999/Mo Hosting</span>
+              <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder text-xs font-mono text-neutral-300">✦ WhatsApp &amp; Maps Lead Funnels</span>
+            </div>
+          </div>
+
+          <button id="door-enter-btn" onclick="enterDoor('web')" class="px-6 py-3.5 rounded-full bg-cream hover:bg-white text-ink font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shrink-0 shadow-lg transition">
+            <span>Open Door</span>
+            <i class="fa-solid fa-door-open"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE B: INSIDE-THE-DOOR ROOM VIEW (Revealed on Click with '← Back to the doors') -->
+      <div id="room-viewer" class="hidden room-panel max-w-5xl mx-auto">
+        <div id="room-content-container" class="space-y-8">
+          <!-- Dynamically injected room showcase -->
+        </div>
+
+        <!-- Bottom-Left Floating '← Back to the doors' Pill Button (Exact Video Match) -->
+        <div class="mt-10 pt-6 border-t border-charcoalBorder flex flex-wrap items-center justify-between gap-4">
+          <button onclick="exitDoor()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-charcoalCard hover:bg-neutral-800 text-white font-semibold text-xs sm:text-sm border border-charcoalBorder shadow-xl transition">
+            <i class="fa-solid fa-arrow-left text-amber-400"></i>
+            <span>Back to the doors</span>
+          </button>
+
+          <!-- Quick Door Switcher Inside Room -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span class="text-neutral-500 mr-1">Switch Room:</span>
+            <button onclick="switchRoomDirect('web')" class="px-3 py-1.5 rounded-full bg-charcoalCard hover:bg-blue-600/30 border border-charcoalBorder text-neutral-200 transition">01 Web</button>
+            <button onclick="switchRoomDirect('software')" class="px-3 py-1.5 rounded-full bg-charcoalCard hover:bg-neutral-700 border border-charcoalBorder text-neutral-200 transition">02 Software &amp; 3D</button>
+            <button onclick="switchRoomDirect('ai')" class="px-3 py-1.5 rounded-full bg-charcoalCard hover:bg-emerald-600/30 border border-charcoalBorder text-neutral-200 transition">03 AI</button>
+            <button onclick="switchRoomDirect('sap')" class="px-3 py-1.5 rounded-full bg-charcoalCard hover:bg-amber-600/30 border border-charcoalBorder text-neutral-200 transition">04 SAP</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. HIRE ME & ₹999/MONTH SUBSCRIPTION PLAN SECTION (#F4F3EF Cream)
+       ===================================================================== -->
+  <section id="pricing-hire" class="bg-cream text-ink py-20 sm:py-28 border-t border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Services &amp; Monthly Subscription</span>
+          <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-ink mt-2">
+            Hire me for your business.
+          </h2>
+        </div>
+        <p class="text-neutral-600 text-sm sm:text-base max-w-md">
+          Whether you need a high-converting website, an interactive admin dashboard, or custom software tools for your company — start with zero upfront build cost.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left 7 Cols: 3 Hiring Pillars -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <!-- Card 1 -->
+          <div class="rounded-3xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-ink">Business Websites</h3>
+              <p class="text-neutral-600 text-sm mt-2 leading-relaxed">
+                Modern, mobile-first websites for gyms, clinics, startups, real estate, and local brands — complete with WhatsApp lead funnels and Google Maps integration.
+              </p>
+            </div>
+            <button onclick="openHireModal('Business Website (₹0 Build + ₹999/Mo)')" class="mt-6 text-xs font-bold text-ink flex items-center gap-1.5 hover:gap-2.5 transition-all">
+              <span>Book Website</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-3xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center text-lg mb-4">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-ink">Software Dashboards</h3>
+              <p class="text-neutral-600 text-sm mt-2 leading-relaxed">
+                Custom admin panels, live KPI trackers, sales analytics, and Power BI / Laravel reporting dashboards built for speed and clarity.
+              </p>
+            </div>
+            <button onclick="openHireModal('Custom Software Dashboard')" class="mt-6 text-xs font-bold text-ink flex items-center gap-1.5 hover:gap-2.5 transition-all">
+              <span>Request Dashboard</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Card 3 (Spans 2 cols on sm) -->
+          <div class="sm:col-span-2 rounded-3xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-ink">Company Software Tools &amp; 3D Inventory Systems</h3>
+                <p class="text-neutral-600 text-sm mt-1.5 leading-relaxed">
+                  Custom internal company tools like <strong>Holo-Ops 3D</strong> (multi-company warehouse management), Flutter Android apps, SAP/Excel workflow automation, and AI tools.
+                </p>
+              </div>
+            </div>
+            <button onclick="openHireModal('Custom Company Software Tool')" class="px-5 py-3 rounded-full bg-creamDark hover:bg-neutral-300 text-ink font-bold text-xs shrink-0 transition">
+              Build Company Tool →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Featured ₹999/Month Subscription Card -->
+        <div class="lg:col-span-5">
+          <div class="h-full rounded-3xl bg-ink text-cream p-7 sm:p-9 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs uppercase tracking-widest text-amber-400 font-bold">Signature Subscription</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">₹0 Build Cost</span>
+              </div>
+
+              <h3 class="text-3xl font-extrabold text-white mt-3">₹999<span class="text-base font-normal text-neutral-400"> / month</span></h3>
+              <p class="text-neutral-400 text-sm mt-2">
+                I build your website for <strong class="text-white">FREE (₹0)</strong> — you only pay ₹999/month to run it live with full server &amp; update support.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-neutral-200 border-t border-white/10 pt-5">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong>₹0 Design &amp; Development Fee</strong> — use your link on Google, Instagram &amp; WhatsApp.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong>24/7 Cloud Hosting &amp; Server Responsibility</strong> handled end-to-end.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong>Unlimited Free Updates Anytime</strong> (photos, prices, offers, timings, new sections).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                  <span><strong>Custom Software &amp; Dashboards</strong> also available on flexible monthly or project plans.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button onclick="openHireModal('₹999/Month Subscription Plan (₹0 Build Fee)')" class="mt-8 w-full py-4 rounded-full bg-cream hover:bg-white text-ink font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+              <span>Start ₹999/Month Plan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. 'LET'S GO BACK IN TIME' STICKY SCROLL TIMELINE (#121417 Dark Section)
+       ===================================================================== -->
+  <section id="my-story" class="bg-charcoal text-cream py-20 sm:py-28 border-t border-charcoalBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Sticky Giant Year Counter (Exact Video Feature) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 block">My story</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Let’s go back in time.
+          </h2>
+
+          <!-- Giant Year Display -->
+          <div class="pt-2">
+            <div id="sticky-year" class="text-7xl sm:text-9xl font-black tracking-tighter text-white leading-none transition-all duration-300">
+              2026
+            </div>
+            <p id="sticky-period" class="font-mono text-xs uppercase tracking-widest text-amber-400 mt-3">
+              CURRENT • MCA &amp; OPERATIONS
+            </p>
+          </div>
+
+          <!-- Interactive Year Progress Dots -->
+          <div class="flex items-center gap-2.5 pt-3" id="timeline-dots">
+            <span class="t-dot w-6 h-2 rounded-full bg-white transition-all"></span>
+            <span class="t-dot w-2 h-2 rounded-full bg-neutral-600 transition-all"></span>
+            <span class="t-dot w-2 h-2 rounded-full bg-neutral-600 transition-all"></span>
+            <span class="t-dot w-2 h-2 rounded-full bg-neutral-600 transition-all"></span>
+            <span class="t-dot w-2 h-2 rounded-full bg-neutral-600 transition-all"></span>
+          </div>
+        </div>
+
+        <!-- Right Scrolling Milestones List -->
+        <div class="lg:col-span-7 divide-y divide-charcoalBorder">
+          <!-- Milestone 1: 2026 -->
+          <div class="timeline-item pb-10 pt-2" data-year="2026" data-period="2026 • LOVELY PROFESSIONAL UNIVERSITY">
+            <span class="font-mono text-xs text-amber-400 font-bold">2026</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Master of Computer Applications (MCA)
+            </h3>
+            <p class="text-sm font-semibold text-neutral-300 mt-1">Lovely Professional University, Punjab</p>
+            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">
+              Enhancing expertise in scalable system architecture, cloud deployment, and modern full-stack development frameworks while building live SaaS &amp; business solutions.
+            </p>
+          </div>
+
+          <!-- Milestone 2: Nov 2025 – Present -->
+          <div class="timeline-item py-10" data-year="2025" data-period="NOV 2025 – PRESENT • SUPERVISOR">
+            <span class="font-mono text-xs text-emerald-400 font-bold">Nov 2025 – Present</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Supervisor — RMX Industries Private Limited
+            </h3>
+            <p class="text-sm font-semibold text-neutral-300 mt-1">Dhogri, Jalandhar, Punjab</p>
+            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">
+              Managed logistics for <strong class="text-white">100+ daily shipments with zero errors</strong>, achieved a <strong class="text-white">98% on-time delivery rate</strong> exceeding industry standards, improved vendor partnerships, and streamlined operations using SAP and Excel.
+            </p>
+          </div>
+
+          <!-- Milestone 3: Apr 2025 – Oct 2025 -->
+          <div class="timeline-item py-10" data-year="2025" data-period="APR 2025 – OCT 2025 • FULL STACK FREELANCER">
+            <span class="font-mono text-xs text-blue-400 font-bold">Apr 2025 – Oct 2025</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Full Stack Developer — Freelancing
+            </h3>
+            <p class="text-sm font-semibold text-neutral-300 mt-1">Jalandhar, Punjab</p>
+            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">
+              Delivered scalable web and mobile applications using <strong class="text-white">Laravel, Flutter, JavaScript, and Three.js</strong> (including Holo-Ops 3D &amp; The Star Gym). Streamlined backend processes, <strong class="text-white">reducing load times by 50%</strong>.
+            </p>
+          </div>
+
+          <!-- Milestone 4: Nov 2024 – Apr 2025 -->
+          <div class="timeline-item py-10" data-year="2024" data-period="NOV 2024 – APR 2025 • BACKEND DEVELOPER">
+            <span class="font-mono text-xs text-purple-400 font-bold">Nov 2024 – Apr 2025</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Backend Developer — The International Knowledge Academy
+            </h3>
+            <p class="text-sm font-semibold text-neutral-300 mt-1">Jalandhar, Punjab</p>
+            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">
+              Optimized database queries to cut load times by <strong class="text-white">50%</strong>, leveraged cloud infrastructure for scalability and cost-efficiency, and led code reviews across frontend and backend teams.
+            </p>
+          </div>
+
+          <!-- Milestone 5: 2022 – 2025 -->
+          <div class="timeline-item pt-10" data-year="2022" data-period="2022 – 2025 • DOABA COLLEGE">
+            <span class="font-mono text-xs text-amber-400 font-bold">2022 – 2025</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Bachelor of Computer Applications (BCA — Honors)
+            </h3>
+            <p class="text-sm font-semibold text-neutral-300 mt-1">Doaba College, Jalandhar, Punjab</p>
+            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">
+              Graduated with Honors; built strong foundations in Software Development Life Cycle (SDLC), relational databases, and web application architecture.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Tech Stack & Languages Strip -->
+      <div class="mt-20 pt-10 border-t border-charcoalBorder grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-8">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-400 block mb-3">Core Technical &amp; Enterprise Stack</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">PHP &amp; Laravel</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">JavaScript &amp; Three.js</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">Flutter &amp; Dart</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">Python &amp; AI Prompting</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">SAP (ERP)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">Power BI &amp; Zapier</span>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoalCard border border-charcoalBorder font-mono text-xs text-neutral-200">Advanced Excel &amp; SQL</span>
+          </div>
+        </div>
+        <div class="md:col-span-4 md:text-right">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-neutral-400 block mb-3">Languages &amp; Interests</span>
+          <p class="text-xs text-neutral-300">English • Hindi • Punjabi • Bhojpuri</p>
+          <p class="text-xs text-neutral-500 mt-1">Music Lyricist • Reading Books • Football</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. 'GOT A PROJECT? LET'S BUILD IT TOGETHER.' FOOTER CTA (Matches Video)
+       ===================================================================== -->
+  <footer class="bg-charcoal text-cream pt-16 pb-12 border-t border-charcoalBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="pb-16 border-b border-charcoalBorder">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          AVAILABLE FOR NEW PROJECTS &amp; MONTHLY PLANS
+        </span>
+
+        <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mt-4 leading-[1.05]">
+          Got a project?
+          <span class="block text-neutral-300">Let’s build it together.</span>
+        </h2>
+
+        <p class="text-neutral-400 text-sm sm:text-base max-w-xl mt-5 leading-relaxed">
+          I’m taking on new websites, custom software dashboards, and internal company tools. Tell me what you’re building and I’ll get back to you the same day.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5 mt-8">
+          <button onclick="openHireModal('Start a Project — Footer Inquiry')" class="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-cream hover:bg-white text-ink font-bold text-sm shadow-lg transition group">
+            <span>Start a project</span>
+            <span class="w-8 h-8 rounded-full bg-ink text-cream flex items-center justify-center group-hover:translate-x-0.5 transition">
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </span>
+          </button>
+
+          <a href="#doors-section" class="text-sm font-semibold text-neutral-300 hover:text-white underline underline-offset-4 transition">
+            See my work
+          </a>
+        </div>
+      </div>
+
+      <!-- Structured Multi-Column Footer Links (Matches Video Footer) -->
+      <div class="pt-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
+        <div class="space-y-2.5">
+          <span class="font-mono uppercase tracking-wider text-neutral-500 block">Doors</span>
+          <button onclick="jumpToDoor('web')" class="block text-neutral-300 hover:text-white transition">Web Development</button>
+          <button onclick="jumpToDoor('software')" class="block text-neutral-300 hover:text-white transition">Software &amp; 3D Tools</button>
+          <button onclick="jumpToDoor('ai')" class="block text-neutral-300 hover:text-white transition">AI &amp; Automation</button>
+          <button onclick="jumpToDoor('sap')" class="block text-neutral-300 hover:text-white transition">SAP &amp; Dashboards</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="font-mono uppercase tracking-wider text-neutral-500 block">Live Deployments</span>
+          <a href="https://holo-ops-3d.vercel.app" target="_blank" rel="noopener noreferrer" class="block text-neutral-300 hover:text-white transition">Holo-Ops 3D ↗</a>
+          <a href="https://thestargym.vercel.app/" target="_blank" rel="noopener noreferrer" class="block text-neutral-300 hover:text-white transition">The Star Gym ↗</a>
+          <a href="#pricing-hire" class="block text-emerald-400 hover:underline transition">₹999/Month Plan</a>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="font-mono uppercase tracking-wider text-neutral-500 block">Direct Contact</span>
+          <a href="tel:+916239610838" class="block text-neutral-300 hover:text-white transition">+91-6239610838</a>
+          <a href="mailto:anjnama8@gmail.com" class="block text-neutral-300 hover:text-white transition">anjnama8@gmail.com</a>
+          <button onclick="copyText('+916239610838', 'Phone Number')" class="text-neutral-400 hover:text-amber-400 transition">Copy Phone</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="font-mono uppercase tracking-wider text-neutral-500 block">Status</span>
+          <span class="block text-emerald-400 font-semibold">● Available for Work</span>
+          <span class="block text-neutral-400">Jalandhar, Punjab, India</span>
+          <span class="block text-neutral-500">© 2026 Suraj Kumar</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       HIRE / ₹999 SUBSCRIPTION WHATSAPP MODAL
+       ===================================================================== -->
+  <div id="hire-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoalCard border border-charcoalBorder text-cream rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeHireModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-charcoal hover:bg-neutral-700 text-neutral-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Direct Inquiry • Suraj Kumar</span>
+      <h3 id="modal-topic-title" class="text-xl sm:text-2xl font-extrabold text-white mt-1">Start a Project</h3>
+      <p class="text-xs text-neutral-400 mt-1 mb-5">Fill in your details below to send a pre-filled WhatsApp message directly to Suraj (+91-6239610838).</p>
+
+      <form onsubmit="submitWhatsAppInquiry(event)" class="space-y-4">
+        <div>
+          <label for="inq-name" class="block text-xs text-neutral-400 mb-1">Your Name / Company Name *</label>
+          <input id="inq-name" type="text" required placeholder="e.g. Rohan Verma / Prime Fitness" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-charcoalBorder text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label for="inq-plan" class="block text-xs text-neutral-400 mb-1">Select Service / Plan</label>
+          <select id="inq-plan" class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-charcoalBorder text-white text-sm focus:outline-none focus:border-amber-400">
+            <option>Business Website (₹0 Build + ₹999/Month Subscription)</option>
+            <option>Custom Software Dashboard / Admin Panel</option>
+            <option>Company Software Tool / 3D Warehouse System (Like Holo-Ops 3D)</option>
+            <option>AI Automation / SAP / Power BI Workflow</option>
+            <option>Hire Suraj (Freelance / Full-Time Role)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inq-details" class="block text-xs text-neutral-400 mb-1">Project Brief (Optional)</label>
+          <textarea id="inq-details" rows="2" placeholder="Describe your website, dashboard, or software requirement..." class="w-full px-4 py-2.5 rounded-xl bg-charcoal border border-charcoalBorder text-white text-sm focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-cream hover:bg-white text-ink font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+          <span>Send on WhatsApp</span>
+        </button>
+      </form>
     </div>
   </div>
-</section>
 
-<section id="process">
-  <h2>How it works</h2>
-  <p class="sub">Three steps from idea to live.</p>
-  <div class="steps">
-    <div class="card"><h3>Tell me your problem</h3><p>Call or message me about what your business needs.</p></div>
-    <div class="card"><h3>I build the first version</h3><p>You see it and tell me what to change. Nothing to pay yet.</p></div>
-    <div class="card"><h3>Go live</h3><p>It goes online and the ₹999 monthly plan starts.</p></div>
-  </div>
-</section>
+  <!-- =====================================================================
+       INTERACTIVE JAVASCRIPT ENGINE
+       ===================================================================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileNavBtn = document.getElementById('mobile-nav-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNavBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-item').forEach(el => {
+      el.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
 
-<section id="about">
-  <h2>About me</h2>
-  <div class="about">
-    <div>
-      <div class="me-card"><img src="data:image/jpeg;base64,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" alt="Photo of Suraj Kumar" width="132" height="132" loading="lazy"><div><h3>Suraj Kumar</h3><span>Full stack developer and logistics supervisor</span></div></div>
-      <p>I’m Suraj Kumar, a full stack developer from Jalandhar. By day I run logistics at a factory, so I know how dispatch, stock and deadlines really work.</p>
-      <p>After work I build websites and tools in Laravel, PHP, Flutter and JavaScript. I have a BCA from Doaba College and I am now doing an MCA at Lovely Professional University.</p>
-      <p>At work I manage 100+ daily shipments with zero errors and a 98% on-time rate. I bring that same discipline to every project.</p>
-      <h3 style="font-size:17px;margin:24px 0 12px">Tools I use</h3>
-      <div class="stack"><span>Laravel</span><span>PHP</span><span>Flutter</span><span>JavaScript</span><span>HTML and CSS</span><span>Git and GitHub</span><span>Vercel</span><span>SAP</span><span>Advanced Excel</span><span>Power BI</span><span>Zapier</span></div>
-    </div>
-    <div class="tl">
-      <div><b>Supervisor, RMX Industries</b><span>Nov 2025 to now · Logistics</span></div>
-      <div><b>Full Stack Developer, Freelance</b><span>Apr 2025 to Oct 2025</span></div>
-      <div><b>Backend Developer, The International Knowledge Academy</b><span>Nov 2024 to Apr 2025</span></div>
-      <div><b>MCA, Lovely Professional University</b><span>2026</span></div>
-      <div><b>BCA, Doaba College</b><span>2022 to 2025 · With honors</span></div>
-    </div>
-  </div>
-</section>
+    // Toast & Clipboard
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
+    }
 
-<section id="faq">
-  <h2>Questions</h2>
-  <p class="sub">The things people ask me first.</p>
-  <details><summary>Is the build really free?</summary><p>Yes. I build your website or tool at no cost. You pay ₹999 every month for hosting, support and updates.</p></details>
-  <details><summary>What do I get for ₹999 a month?</summary><p>Your site stays online, bugs get fixed, small changes are made when you ask, and you can reach me on WhatsApp.</p></details>
-  <details><summary>How long does it take?</summary><p>A simple website is usually ready in a few days. Bigger tools take longer, and I will tell you the time before I start.</p></details>
-  <details><summary>Can I stop the monthly plan?</summary><p>Yes. Talk to me and we will agree how to hand over your project.</p></details>
-  <details><summary>Do you work outside Jalandhar?</summary><p>Yes. I work with clients anywhere in India over WhatsApp and calls.</p></details>
-</section>
+    function copyText(val, label) {
+      const temp = document.createElement('input');
+      temp.value = val;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`${label} copied!`);
+    }
 
-<section id="contact" class="cta" style="padding-top:56px">
-  <h2>Let’s build your next tool</h2>
-  <p>Tell me about your business. I will reply with what I can build for you, free to start.</p>
-  <div class="btns">
-    <a class="btn" href="https://wa.me/916239610838?text=Hi%20Suraj%2C%20I%20want%20a%20website%2Ftool%20for%20my%20business" target="_blank" rel="noopener">WhatsApp +91 62396 10838</a>
-    <a class="btn o" href="mailto:anjnama8@gmail.com">anjnama8@gmail.com</a>
-  </div>
-</section>
-</main>
-<footer>© Suraj Kumar · Jalandhar, Punjab</footer>
+    function previewCustomPortrait(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('hero-portrait-img').src = e.target.result;
+        showToast('Portrait preview updated!');
+      };
+      reader.readAsDataURL(file);
+    }
 
-<script>
-(function(){
-var words=["your business","factories","shops","gyms","clinics","warehouses"],i=0,el=document.getElementById("rot");
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-setInterval(function(){el.classList.add("out");setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove("out")},300)},2400);
-})();
-</script>
+    // 2. Live IST Clock in Hero Bottom Bar
+    function updateISTClock() {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const ist = new Date(utc + (3600000 * 5.5));
+      const hrs = ist.getHours();
+      const mins = String(ist.getMinutes()).padStart(2, '0');
+      const ampm = hrs >= 12 ? 'PM' : 'AM';
+      const h12 = hrs % 12 || 12;
+      document.getElementById('live-ist-time').textContent = `JALANDHAR, INDIA • ${h12}:${mins} ${ampm} IST`;
+    }
+    setInterval(updateISTClock, 10000);
+    updateISTClock();
+
+    // 3. Mechanical Split-Flap Role Cycler (Matches Video Hero Animation)
+    const roles = [
+      'Full Stack Developer',
+      'Software Architect',
+      '3D Web Creator',
+      'AI Prompt Engineer'
+    ];
+    let roleIndex = 0;
+    const flipCard = document.getElementById('role-flip-card');
+    const flipText = document.getElementById('role-flip-text');
+
+    setInterval(() => {
+      flipCard.classList.add('flip-animating');
+      setTimeout(() => {
+        roleIndex = (roleIndex + 1) % roles.length;
+        flipText.textContent = roles[roleIndex];
+        flipCard.classList.remove('flip-animating');
+      }, 260);
+    }, 2800);
+
+    // 4. Interactive 4-Door Data & Room Content
+    const doorsConfig = {
+      web: {
+        badge: 'DOOR 01 • COBALT BLUE',
+        badgeClass: 'px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold',
+        title: 'Web Development',
+        desc: 'High-converting websites & interactive local business portals — including The Star Gym (Jalandhar) and ₹0 Build + ₹999/mo managed websites.',
+        bullets: ['✦ The Star Gym Live Portal', '✦ ₹0 Build + ₹999/Mo Hosting', '✦ WhatsApp & Maps Lead Funnels'],
+        roomHTML: `
+          <div class="space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-charcoalBorder pb-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-blue-400 font-bold">Room 01 • Web Development</span>
+                <h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Web Development</h3>
+              </div>
+              <button onclick="openHireModal('Web Development — ₹999/Month Plan')" class="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">
+                Order Website (₹0 Build) →
+              </button>
+            </div>
+
+            <!-- Featured Project Card: The Star Gym (Exact Video Card Style) -->
+            <div class="rounded-3xl bg-charcoalCard border border-charcoalBorder p-6 sm:p-9 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs">SG</span>
+                  <span class="font-mono text-xs text-neutral-400">CLIENT WEBSITE • LIVE PRODUCTION</span>
+                </div>
+                <h4 class="text-2xl sm:text-4xl font-extrabold text-white">The Star Gym — Jalandhar</h4>
+                <p class="text-neutral-300 text-sm leading-relaxed">
+                  Built an interactive, high-contrast fitness club website for <strong class="text-white">The Star Gym (Focal Point, Jalandhar)</strong> featuring real-time IST open/closed status, an interactive muscle-group &amp; machine explorer, crowd tracker, BMI calculator, and direct WhatsApp membership lead capture.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">HTML5 &amp; Tailwind CSS</span>
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">Interactive Calculators</span>
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">WhatsApp Lead Funnel</span>
+                </div>
+                <div class="pt-3 flex flex-wrap gap-3">
+                  <a href="https://thestargym.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-cream hover:bg-white text-ink font-bold text-xs inline-flex items-center gap-2 transition">
+                    <span>Visit Live Site (thestargym.vercel.app)</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Visual App Preview Mockup -->
+              <div class="lg:col-span-6">
+                <div class="rounded-2xl bg-charcoal border border-charcoalBorder p-5 space-y-4 shadow-2xl">
+                  <div class="flex items-center justify-between border-b border-charcoalBorder pb-3">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    </div>
+                    <span class="font-mono text-[11px] text-neutral-400">thestargym.vercel.app</span>
+                  </div>
+                  <div class="p-4 rounded-xl bg-gradient-to-br from-neutral-900 to-black border border-white/10 space-y-3">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold">● OPEN NOW • JALANDHAR</span>
+                    <h5 class="text-xl font-black text-white uppercase">THE STAR GYM — ₹300/MO</h5>
+                    <p class="text-xs text-neutral-400">3.7 ★ (35 Google Reviews) • Muscle Explorer • BMI &amp; Calorie Planner</p>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                      <div class="p-2.5 rounded-lg bg-white/5 text-[11px] font-mono text-amber-400">✓ Crowd Tracker</div>
+                      <div class="p-2.5 rounded-lg bg-white/5 text-[11px] font-mono text-emerald-400">✓ 1-Tap WhatsApp</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Cards in Web Room -->
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div class="rounded-2xl bg-charcoalCard border border-charcoalBorder p-6">
+                <span class="font-mono text-xs text-emerald-400 font-bold">ZERO-RISK OFFER</span>
+                <h5 class="text-xl font-bold text-white mt-1">₹0 Website Build + ₹999/Mo Subscription</h5>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed">
+                  Startups and local businesses get a custom website built for ₹0 upfront, with 24/7 hosting, SSL, and unlimited anytime updates included at ₹999/month.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-charcoalCard border border-charcoalBorder p-6">
+                <span class="font-mono text-xs text-blue-400 font-bold">FULL-STACK ARCHITECTURE</span>
+                <h5 class="text-xl font-bold text-white mt-1">Laravel, PHP &amp; Flutter Web/Mobile Apps</h5>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-2 leading-relaxed">
+                  Custom booking portals, e-commerce catalogs, and cross-platform Android applications engineered for 50% faster database load performance.
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      software: {
+        badge: 'DOOR 02 • OBSIDIAN CHARCOAL',
+        badgeClass: 'px-2.5 py-0.5 rounded-full bg-neutral-700 text-white font-mono text-[11px] font-bold',
+        title: 'Software & 3D Tools',
+        desc: 'Interactive 3D warehouse & inventory systems (Holo-Ops 3D), role-based SaaS dashboards, and custom internal company software tools.',
+        bullets: ['✦ Holo-Ops 3D Warehouse SaaS', '✦ Multi-Company Role Auth', '✦ Custom Company Software Tools'],
+        roomHTML: `
+          <div class="space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-charcoalBorder pb-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-neutral-400 font-bold">Room 02 • Software &amp; 3D Tools</span>
+                <h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Software &amp; 3D Tools</h3>
+              </div>
+              <button onclick="openHireModal('Custom Software / 3D Warehouse System')" class="px-5 py-2.5 rounded-full bg-cream hover:bg-white text-ink text-xs font-bold transition">
+                Build Company Software →
+              </button>
+            </div>
+
+            <!-- Featured Project Card: Holo-Ops 3D -->
+            <div class="rounded-3xl bg-charcoalCard border border-charcoalBorder p-6 sm:p-9 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs">3D</span>
+                  <span class="font-mono text-xs text-neutral-400">ENTERPRISE 3D WEB APP • LIVE</span>
+                </div>
+                <h4 class="text-2xl sm:text-4xl font-extrabold text-white">Holo-Ops 3D — Warehouse &amp; Inventory System</h4>
+                <p class="text-neutral-300 text-sm leading-relaxed">
+                  An interactive 3D warehouse floor and rack inventory management web application built for multi-company workspaces with strict role-based permissions (<strong class="text-white">Store Manager, Manager, Company Admin</strong>), live bin inspection, and cloud deployment.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">Three.js / WebGL 3D</span>
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">Role-Based Access</span>
+                  <span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder font-mono text-xs text-neutral-300">Multi-Company SaaS</span>
+                </div>
+                <div class="pt-3">
+                  <a href="https://holo-ops-3d.vercel.app" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs inline-flex items-center gap-2 transition">
+                    <span>Launch Live App (holo-ops-3d.vercel.app)</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Visual 3D System Card -->
+              <div class="lg:col-span-6">
+                <div class="rounded-2xl bg-charcoal border border-charcoalBorder p-5 space-y-4 shadow-2xl">
+                  <div class="flex items-center justify-between border-b border-charcoalBorder pb-3">
+                    <span class="font-mono text-[11px] text-indigo-400">HOLO-OPS-3D.VERCEL.APP</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">ACTIVE</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <span class="text-xs font-bold text-white block">Store Manager</span>
+                      <span class="text-[10px] font-mono text-neutral-400">Rack &amp; Stock Ops</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <span class="text-xs font-bold text-white block">Manager</span>
+                      <span class="text-[10px] font-mono text-neutral-400">Dispatch &amp; Audit</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                      <span class="text-xs font-bold text-white block">Company Admin</span>
+                      <span class="text-[10px] font-mono text-neutral-400">Full Workspace</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-indigo-200 font-mono">
+                    &gt; Real-time 3D shelf visualization, SKU search &amp; multi-tenant workspace isolation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      ai: {
+        badge: 'DOOR 03 • SAGE GREEN',
+        badgeClass: 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold',
+        title: 'AI & Automation',
+        desc: '2+ years of Expert Prompt Engineering — building Python + Gemini API automation tools, AI video clippers, and rapid code optimization pipelines.',
+        bullets: ['✦ AI YouTube Shorts Auto-Clipper', '✦ Python, Whisper & Gemini API', '✦ 2+ Yrs Prompt Engineering'],
+        roomHTML: `
+          <div class="space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-charcoalBorder pb-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-400 font-bold">Room 03 • AI &amp; Automation</span>
+                <h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">AI &amp; Automation</h3>
+              </div>
+              <button onclick="openHireModal('AI Automation Tool / Workflow')" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                Automate Your Workflow →
+              </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-charcoalCard border border-charcoalBorder p-7 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-xs font-bold">PYTHON • WHISPER • GEMINI API</span>
+                <h4 class="text-2xl font-extrabold text-white">AI YouTube Shorts &amp; Reels Auto-Clipper</h4>
+                <p class="text-sm text-neutral-300 leading-relaxed">
+                  Built a local-first AI content web application using <strong class="text-white">Python, Flask, OpenAI Whisper, Google Gemini API, and FFmpeg</strong> that transcribes long-form videos, detects high-retention hooks via structured prompt engineering, and renders ready-to-upload 9:16 vertical videos.
+                </p>
+              </div>
+
+              <div class="rounded-3xl bg-charcoalCard border border-charcoalBorder p-7 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 font-mono text-xs font-bold">2+ YEARS EXPERIENCE</span>
+                <h4 class="text-2xl font-extrabold text-white">Expert AI Prompt Engineering &amp; Code Acceleration</h4>
+                <p class="text-sm text-neutral-300 leading-relaxed">
+                  Leveraging LLMs and automated AI agent workflows to accelerate full-stack development, optimize SQL/backend architectures by <strong class="text-white">50%</strong>, and automate repetitive company reporting tasks.
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      sap: {
+        badge: 'DOOR 04 • WARM AMBER',
+        badgeClass: 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold',
+        title: 'SAP & Dashboards',
+        desc: 'Enterprise logistics control (100+ daily shipments with zero errors, 98% on-time delivery), Power BI dashboards, Zapier, and Advanced Excel automation.',
+        bullets: ['✦ 100+ Daily Shipments • 0 Errors', '✦ 98% On-Time Delivery Rate', '✦ SAP, Power BI & Excel Automation'],
+        roomHTML: `
+          <div class="space-y-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 border-b border-charcoalBorder pb-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-amber-400 font-bold">Room 04 • SAP &amp; Dashboards</span>
+                <h3 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">SAP &amp; Business Dashboards</h3>
+              </div>
+              <button onclick="openHireModal('Company Dashboard & Reporting Automation')" class="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-ink text-xs font-extrabold transition">
+                Request Company Dashboard →
+              </button>
+            </div>
+
+            <div class="rounded-3xl bg-charcoalCard border border-charcoalBorder p-7 sm:p-9 space-y-6">
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-charcoal border border-charcoalBorder">
+                  <span class="text-3xl font-black text-amber-400 block">100+</span>
+                  <span class="text-xs text-neutral-400">Daily Shipments • Zero Errors</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-charcoal border border-charcoalBorder">
+                  <span class="text-3xl font-black text-emerald-400 block">98%</span>
+                  <span class="text-xs text-neutral-400">On-Time Delivery Performance</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-charcoal border border-charcoalBorder">
+                  <span class="text-3xl font-black text-white block">SAP + BI</span>
+                  <span class="text-xs text-neutral-400">Automated Reporting Pipelines</span>
+                </div>
+              </div>
+
+              <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+                At <strong class="text-white">RMX Industries Private Limited</strong> and for B2B clients, I combine <strong class="text-white">SAP ERP, Power BI, Zapier, and Advanced Excel (VLOOKUP, Pivot Tables, Data Analysis)</strong> to build automated operational dashboards, resource planning tools, and error-free dispatch tracking systems.
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    let currentHoveredDoor = 'web';
+
+    function previewDoor(key) {
+      currentHoveredDoor = key;
+      const cfg = doorsConfig[key];
+      if (!cfg) return;
+
+      document.querySelectorAll('.door-frame').forEach(el => {
+        if (el.dataset.door === key) el.classList.add('active-door');
+        else el.classList.remove('active-door');
+      });
+
+      const badge = document.getElementById('door-preview-badge');
+      badge.className = cfg.badgeClass;
+      badge.textContent = cfg.badge;
+
+      document.getElementById('door-preview-title').textContent = cfg.title;
+      document.getElementById('door-preview-desc').textContent = cfg.desc;
+      document.getElementById('door-preview-bullets').innerHTML = cfg.bullets.map(b =>
+        `<span class="px-3 py-1 rounded-lg bg-charcoal border border-charcoalBorder text-xs font-mono text-neutral-300">${b}</span>`
+      ).join('');
+      document.getElementById('door-enter-btn').setAttribute('onclick', `enterDoor('${key}')`);
+    }
+
+    // 3D Door Swing + Zoom-In Transition into Room
+    function enterDoor(key) {
+      const cfg = doorsConfig[key];
+      if (!cfg) return;
+
+      const stage = document.getElementById('doors-stage');
+      const roomViewer = document.getElementById('room-viewer');
+      const roomContainer = document.getElementById('room-content-container');
+      const doorEl = document.querySelector(`.door-frame[data-door="${key}"]`);
+
+      if (doorEl) doorEl.classList.add('opening-wide');
+      stage.classList.add('zooming-into-door');
+
+      setTimeout(() => {
+        stage.classList.add('hidden');
+        stage.classList.remove('zooming-into-door');
+        if (doorEl) doorEl.classList.remove('opening-wide');
+
+        roomContainer.innerHTML = cfg.roomHTML;
+        roomViewer.classList.remove('hidden');
+        document.getElementById('doors-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 520);
+    }
+
+    function switchRoomDirect(key) {
+      const cfg = doorsConfig[key];
+      if (!cfg) return;
+      const roomViewer = document.getElementById('room-viewer');
+      const roomContainer = document.getElementById('room-content-container');
+      roomViewer.classList.remove('room-panel');
+      void roomViewer.offsetWidth; // trigger reflow
+      roomContainer.innerHTML = cfg.roomHTML;
+      roomViewer.classList.add('room-panel');
+    }
+
+    function exitDoor() {
+      const stage = document.getElementById('doors-stage');
+      const roomViewer = document.getElementById('room-viewer');
+      roomViewer.classList.add('hidden');
+      stage.classList.remove('hidden');
+    }
+
+    function jumpToDoor(key) {
+      document.getElementById('doors-section').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => enterDoor(key), 450);
+    }
+
+    // Initialize default door highlight
+    previewDoor('web');
+
+    // 5. Sticky Scroll Year Counter ('Let's go back in time')
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const stickyYear = document.getElementById('sticky-year');
+    const stickyPeriod = document.getElementById('sticky-period');
+    const timelineDots = document.querySelectorAll('.t-dot');
+
+    function updateStickyTimeline() {
+      const triggerY = window.innerHeight * 0.42;
+      let activeIdx = 0;
+
+      timelineItems.forEach((item, idx) => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          activeIdx = idx;
+        }
+      });
+
+      const activeItem = timelineItems[activeIdx];
+      if (activeItem) {
+        stickyYear.textContent = activeItem.dataset.year;
+        stickyPeriod.textContent = activeItem.dataset.period;
+
+        timelineDots.forEach((dot, i) => {
+          dot.className = i === activeIdx
+            ? 't-dot w-7 h-2 rounded-full bg-white transition-all'
+            : 't-dot w-2 h-2 rounded-full bg-neutral-600 transition-all';
+        });
+      }
+    }
+
+    window.addEventListener('scroll', updateStickyTimeline, { passive: true });
+    updateStickyTimeline();
+
+    // 6. Hire / ₹999 Subscription Modal Handlers
+    let currentInquiryTopic = '₹999/Month Subscription Plan';
+
+    function openHireModal(topic) {
+      currentInquiryTopic = topic;
+      document.getElementById('modal-topic-title').textContent = topic;
+      const modal = document.getElementById('hire-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHireModal() {
+      const modal = document.getElementById('hire-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitWhatsAppInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const plan = document.getElementById('inq-plan').value;
+      const details = document.getElementById('inq-details').value.trim();
+
+      const msg = encodeURIComponent(
+        `Hello Suraj! My name is ${name}.\nI visited your portfolio and want to discuss: ${currentInquiryTopic} (${plan}).${details ? `\nProject Details: ${details}` : ''}`
+      );
+      closeHireModal();
+      window.open(`https://wa.me/916239610838?text=${msg}`, '_blank');
+    }
+  </script>
 </body>
 </html>
